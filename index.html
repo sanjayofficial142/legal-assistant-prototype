@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Legal Assistant - Prototype</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #f0f4f8;
+      color: #111;
+    }
+    h1 {
+      text-align: center;
+      margin: 20px 0;
+      color: #1e3a8a;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .tab {
+      background: #e0e7ff;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .tab.active {
+      background: #6366f1;
+      color: white;
+      font-weight: bold;
+    }
+    .content {
+      max-width: 900px;
+      margin: 0 auto 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: none;
+    }
+    .content.active {
+      display: block;
+    }
+    .file-input {
+      margin-top: 10px;
+    }
+    .risk-bar {
+      height: 30px;
+      border-radius: 6px;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      line-height: 30px;
+      margin-top: 10px;
+    }
+    .risk-low { background-color: #22c55e; }
+    .risk-medium { background-color: #facc15; color: black; }
+    .risk-high { background-color: #ef4444; }
+    .chatbox {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      height: 220px;
+      overflow-y: auto;
+      background: #f9fafb;
+    }
+    .chat-input {
+      margin-top: 10px;
+      display: flex;
+    }
+    .chat-input input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .chat-input button {
+      padding: 10px 15px;
+      margin-left: 10px;
+      border-radius: 6px;
+      border: none;
+      background: #6366f1;
+      color: white;
+      cursor: pointer;
+    }
+    p, li {
+      margin: 5px 0;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 10px;
+    }
+    table, th, td {
+      border: 1px solid #cbd5e1;
+    }
+    th, td {
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #6366f1;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Generative AI Legal Assistant</h1>
+
+<!-- Tabs -->
+<div class="tabs">
+  <div class="tab active" data-tab="chat">Chatbot Q&A</div>
+  <div class="tab" data-tab="upload">Upload Document</div>
+  <div class="tab" data-tab="info">Document Info</div>
+  <div class="tab" data-tab="glossary">Glossary</div>
+  <div class="tab" data-tab="scenario">Scenario Simulator</div>
+  <div class="tab" data-tab="risk">Risk Heatmap</div>
+  <div class="tab" data-tab="summary">Summary</div>
+</div>
+
+<!-- Chatbot Q&A -->
+<div class="content active" id="chat">
+  <h2>Chatbot Q&A</h2>
+  <div class="chatbox" id="chatbox">
+    <p><strong>AI:</strong> Welcome! You can ask questions about contracts, NDAs, or agreements. Try asking: "What is the termination clause?"</p>
+    <p><strong>AI:</strong> Sample answer: Clause 4 allows early termination with a 10% penalty.</p>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Ask a question...">
+    <button id="sendBtn">Send</button>
+  </div>
+</div>
+
+<!-- Upload Document -->
+<div class="content" id="upload">
+  <h2>Upload Legal Document</h2>
+  <input type="file" id="fileUpload" class="file-input" accept=".txt,.pdf">
+  <p id="fileName">No document uploaded yet.</p>
+  <p>Supported formats: PDF, TXT. Upload to analyze summary, risk, and scenarios.</p>
+</div>
+
+<!-- Document Info -->
+<div class="content" id="info">
+  <h2>Document Information</h2>
+  <table>
+    <tr><th>Property</th><th>Value</th></tr>
+    <tr><td>Name</td><td>Sample_Contract.pdf</td></tr>
+    <tr><td>Type</td><td>PDF</td></tr>
+    <tr><td>Size</td><td>45 KB</td></tr>
+    <tr><td>Uploaded</td><td>Not yet</td></tr>
+    <tr><td>Number of Clauses</td><td>12</td></tr>
+  </table>
+</div>
+
+<!-- Glossary -->
+<div class="content" id="glossary">
+  <h2>Legal Glossary</h2>
+  <ul>
+    <li><strong>Indemnification:</strong> Taking responsibility for damages or losses.</li>
+    <li><strong>Arbitration:</strong> Resolving disputes outside the court.</li>
+    <li><strong>Termination Clause:</strong> Conditions to end a contract early.</li>
+    <li><strong>Liability:</strong> Legal responsibility for actions or omissions.</li>
+    <li><strong>Force Majeure:</strong> Unforeseeable events relieving obligations temporarily.</li>
+    <li><strong>Confidentiality:</strong> Protecting sensitive information.</li>
+    <li><strong>Warranty:</strong> Assurance provided regarding certain conditions.</li>
+  </ul>
+</div>
+
+<!-- Scenario Simulator -->
+<div class="content" id="scenario">
+  <h2>Scenario Simulator</h2>
+  <p>Simulate possible actions and outcomes (mock examples):</p>
+  <ul>
+    <li>Early Termination → 10% penalty of total contract value.</li>
+    <li>Late Payment → 5% surcharge for delays over 15 days.</li>
+    <li>Non-Delivery → Contract may be voided if obligations unmet.</li>
+    <li>Force Majeure → Certain obligations paused temporarily.</li>
+  </ul>
+  <p>Use this to understand how contract clauses impact real scenarios.</p>
+</div>
+
+<!-- Risk Heatmap -->
+<div class="content" id="risk">
+  <h2>Risk Heatmap</h2>
+  <div id="riskBar" class="risk-bar risk-medium">Medium Risk ⚠️</div>
+  <p>This visual shows the potential risks in the document. Green: Low, Yellow: Medium, Red: High.</p>
+  <ul>
+    <li>Auto-renewal clause: Medium risk ⚠️</li>
+    <li>Penalty for early termination: High risk ❌</li>
+    <li>Late payment surcharge: Low risk ✅</li>
+  </ul>
+</div>
+
+<!-- Summary -->
+<div class="content" id="summary">
+  <h2>Document Summary</h2>
+  <p id="summaryText">
+    This is a sample summary of a typical legal contract. It highlights key obligations, payment terms, termination conditions, penalties, and critical clauses.
+  </p>
+  <p>
+    <strong>Key Points:</strong>
+    <ul>
+      <li>Clear obligations for all parties.</li>
+      <li>Payment terms, schedules, and penalties.</li>
+      <li>Termination clauses explained.</li>
+      <li>High-risk areas flagged for attention.</li>
+      <li>Recommendations for safer contract practices.</li>
+    </ul>
+  </p>
+</div>
+
+<script>
+  // Tabs functionality
+  const tabs = document.querySelectorAll('.tab');
+  const contents = document.querySelectorAll('.content');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      contents.forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Mock File Upload
+  const fileUpload = document.getElementById("fileUpload");
+  const fileNameEl = document.getElementById("fileName");
+  const summaryText = document.getElementById("summaryText");
+  const riskBar = document.getElementById("riskBar");
+  const docName = document.querySelector("#info tr:nth-child(2) td:nth-child(2)");
+  const chatbox = document.getElementById("chatbox");
+
+  fileUpload.addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if(file){
+      fileNameEl.textContent = `Uploaded: ${file.name}`;
+      docName.textContent = file.name;
+      summaryText.textContent = "Your uploaded document summary will appear here with key obligations, deadlines, and clauses.";
+
+      const risks = ["Low Risk ✅", "Medium Risk ⚠️", "High Risk ❌"];
+      const colors = ["risk-low", "risk-medium", "risk-high"];
+      const idx = Math.floor(Math.random()*3);
+      riskBar.textContent = risks[idx];
+      riskBar.className = `risk-bar ${colors[idx]}`;
+
+      chatbox.innerHTML += `<p><strong>AI:</strong> Document uploaded successfully! You can ask questions now.</p>`;
+    }
+  });
+
+  // Mock Chatbot
+  const chatInput = document.getElementById("chatInput");
+  const sendBtn = document.getElementById("sendBtn");
+  sendBtn.addEventListener("click", () => {
+    const question = chatInput.value.trim();
+    if(question){
+      chatbox.innerHTML += `<p><strong>You:</strong> ${question}</p>`;
+      chatbox.innerHTML += `<p><strong>AI:</strong> According to clause 4, early termination may incur a penalty. Other clauses may apply depending on your document.</p>`;
+      chatbox.scrollTop = chatbox.scrollHeight;
+      chatInput.value = "";
+    }
+  });
+</script>
+
+</body>
+</html>
